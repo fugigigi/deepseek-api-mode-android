@@ -1,0 +1,21 @@
+# Toolchain downloaded by scripts/Setup-Tools.ps1
+tools/
+
+# The official APK you supply, build stages, local signing key and outputs
+input/*
+!input/README.md
+build/
+dist/
+*.apk
+*.p12
+*.jks
+*.keystore
+*.pass
+
+# Python, editors and OS files
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

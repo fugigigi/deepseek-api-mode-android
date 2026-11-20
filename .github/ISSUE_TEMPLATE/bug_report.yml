@@ -1,0 +1,58 @@
+name: 问题反馈 / Bug report
+description: 功能不正常或闪退 / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **请不要粘贴 API Key、账号信息或真实对话内容，截图前请打码。**
+        Never paste API keys, account details or real conversation content.
+  - type: input
+    id: version
+    attributes:
+      label: 安装包版本 / APK version
+      description: Releases 的版本号，或自己构建时的提交 / Release tag, or the commit you built
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号与 Android 版本 / Device and Android version
+      placeholder: "Android 16"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 功能 / Area
+      options:
+        - API 开关与发送 / API switch and sending
+        - 流式、停止与续写 / Streaming, stop, continue
+        - 附件 / Attachments
+        - 智能搜索 / Smart search
+        - 编辑、重新生成、分支 / Edit, regenerate, branches
+        - 设置页 / Settings page
+        - 侧边栏 / Drawer
+        - 构建脚本 / Build scripts
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果 / Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志（可选） / Logs (optional)
+      description: 例如 adb logcat 中的崩溃堆栈。请删除其中的个人信息 / For example a crash stack from adb logcat; remove personal data
+      render: text
