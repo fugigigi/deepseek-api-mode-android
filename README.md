@@ -104,3 +104,8 @@ pwsh -File scripts/Test-Core.ps1
 本仓库的源代码和脚本以 [MIT](LICENSE) 许可证发布，© 2026 wbxs2077。
 
 MIT 许可证只覆盖本仓库的原创代码，**不覆盖 DeepSeek App 本身**。Releases 中的安装包包含官方 App 的代码和资源，这些内容的版权归原权利人所有，不适用 MIT 许可证。「DeepSeek」是其权利人的商标，本项目与 DeepSeek 没有关联，也未获其认可。
+
+## 致谢
+
+- [LINUX DO](https://linux.do) 社区。
+- 佬友 inliver 分享的安卓逆向 skill [apk-reverse](https://linux.do/t/topic/2923820)。魔改官方 App 时的逆向工作，很大程度上是靠它完成的。

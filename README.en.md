@@ -49,3 +49,8 @@ The API key stays on the device, encrypted with Android Keystore, and is only se
 ## License
 
 The source code and scripts in this repository are released under the [MIT License](LICENSE), © 2026 wbxs2077. The MIT License covers only the original code here. It does **not** cover the DeepSeek app: the APKs on the Releases page contain the official app's code and resources, which belong to their rights holder. "DeepSeek" is a trademark of its owner; this project is not affiliated with or endorsed by DeepSeek.
+
+## Acknowledgements
+
+- The [LINUX DO](https://linux.do) community.
+- [apk-reverse](https://linux.do/t/topic/2923820), an Android reverse-engineering skill shared by inliver. Much of the reverse engineering behind this patch was done with its help.
