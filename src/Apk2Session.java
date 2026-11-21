@@ -327,8 +327,9 @@ final class Apk2Session {
         if (plan.toolContinuation) out.append("根据上条回复在新回合续写，本次不重新搜索。\n");
         out.append("上下文：约 ").append(Pricing.tokens(plan.tokens)).append('\n');
         boolean peak = Pricing.peak(System.currentTimeMillis());
-        out.append("预计：最多约 ").append(Pricing.yuan(plan.maxCost(peak))).append(peak ? "（高峰时段）" : "（空闲时段）");
-        if (plan.hasFiles) out.append("\n附件解析出的内容未计入预计。");
+        out.append("按当前上下文估算约 ").append(Pricing.yuan(plan.maxCost(peak))).append(peak ? "（高峰时段）" : "（空闲时段）");
+        if (plan.hasFiles) out.append("\n附件解析出的内容未计入估算。");
+        out.append("\n实际按用量扣费，以开放平台账单为准。");
         if (plan.window.truncated()) {
             out.append("\n\n对话较长，只带上最近 ").append(plan.window.keptTurns).append(" 轮（共 ")
                     .append(plan.window.totalTurns).append(" 轮）。更早的内容不会发给模型。");

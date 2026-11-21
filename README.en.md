@@ -18,7 +18,7 @@ The UI is in Chinese. A browser counterpart is at [deepseek-api-mode-web](https:
 - Attachments (images, PDF, Word, PowerPoint) with layout-aware document parsing
 - Regenerate, edit any question, switch branches, stop and continue
 - Continue an existing official conversation. Long histories are trimmed to the most recent turns.
-- The paid-send dialog shows the estimated context size and maximum cost; the actual cost appears after each reply
+- The paid-send dialog shows the estimated context size and an estimated cost for the current context; the actual cost appears after each reply
 - Key stored with Android Keystore encryption, balance query, output limit, local sessions in the drawer
 
 ## Download
@@ -44,7 +44,7 @@ The build verifies the host APK's SHA-256 (`489FF75C…4DCE4`). This repository 
 
 ## Privacy
 
-The API key stays on the device, encrypted with Android Keystore, and is only sent to `api.deepseek.com`. API conversations live in the app's no-backup directory. Nothing in API mode is sent to the official chat service. There is no telemetry.
+The API key stays on the device, encrypted with Android Keystore, and is only sent to `api.deepseek.com`. API conversations live in the app's no-backup directory. When you continue a chat, the selected history, your new message and any attachments are sent to the DeepSeek open API (`api.deepseek.com`), and attachments are uploaded to your API account. Your official chat history is left as it is; API mode never writes to it. There is no telemetry.
 
 ## License
 
