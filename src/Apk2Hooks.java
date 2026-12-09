@@ -252,7 +252,6 @@ public final class Apk2Hooks {
             return true;
         }
         if (action instanceof y72 || action instanceof q72 || action instanceof t72) {
-            if (action instanceof t72) toast("API 模式不支持此操作");
             return true;
         }
         return false;
