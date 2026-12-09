@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'input/deepseek-2.8.0.apk'
+      - 'input/*.apk'
 
 permissions:
   contents: read
@@ -17,6 +17,13 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Prepare uploaded host APK
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path input -File -Filter '*.apk')
+          if ($files.Count -ne 1) { throw "Expected exactly one APK in input/, found $($files.Count)" }
+          if ($files[0].Name -ne 'deepseek-2.8.0.apk') { Copy-Item -LiteralPath $files[0].FullName -Destination 'input/deepseek-2.8.0.apk' }
 
       - name: Set up Python
         uses: actions/setup-python@v5
