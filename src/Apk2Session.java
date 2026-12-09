@@ -424,8 +424,6 @@ final class Apk2Session {
                 if (!current(op)) return;
                 finish(op, reply, status, true);
                 if (op.holders[0] != null) Apk2Rows.set(Apk2Rows.thinkSeconds(op.live), seconds);
-                String usage = usage(result.usage, op.plan.options.model);
-                if (usage != null) ApiViews.toast(context, usage);
                 persist();
             });
         } catch (Exception error) {
@@ -512,14 +510,6 @@ final class Apk2Session {
         if ("open_page".equals(kind) || "read_link".equals(kind)) return "正在阅读：" + action.optString("url");
         if ("find_in_page".equals(kind)) return "正在页面中查找：" + action.optString("pattern");
         return null;
-    }
-
-    private static String usage(DeepSeekClient.Usage usage, String model) {
-        if (usage == null) return null;
-        double cost = Pricing.actualCost(model, usage.cachedInput, usage.uncachedInput, usage.output,
-                Pricing.peak(System.currentTimeMillis()));
-        return "API 用量：输入 " + (usage.cachedInput + usage.uncachedInput) + "（缓存命中 " + usage.cachedInput + "）· 输出 "
-                + usage.output + " tokens · 本条约 " + Pricing.yuan(cost);
     }
 
     private static String failure(Exception error) {
