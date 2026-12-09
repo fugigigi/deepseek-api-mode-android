@@ -1,0 +1,50 @@
+name: Build patched DeepSeek APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'input/deepseek-2.8.0.apk'
+      - 'scripts/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache verified build tools
+        uses: actions/cache@v4
+        with:
+          path: tools
+          key: apimode-tools-${{ hashFiles('scripts/Setup-Tools.ps1') }}
+
+      - name: Install pinned build tools
+        shell: pwsh
+        run: ./scripts/Setup-Tools.ps1
+
+      - name: Build and sign APK
+        shell: pwsh
+        run: ./scripts/Build-ApiMode.ps1 -Version '1.0.0'
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-api-mode-1.0.0
+          path: |
+            dist/deepseek-api-mode-1.0.0.apk
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
